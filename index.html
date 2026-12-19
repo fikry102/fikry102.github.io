@@ -20,10 +20,10 @@
   
 </title>
 <meta name="author" content="Qiang Lyu">
-<meta name="description" content="Qiang Lyu is a PhD student at the University of Chinese Academy of Sciences working on generative models, multimodal understanding, and reinforcement learning.
+<meta name="description" content="Qiang Lyu is a PhD candidate at the University of Chinese Academy of Sciences studying model adaptation and reinforcement learning for visual understanding and generation.
 ">
 
-  <meta name="keywords" content="Qiang Lyu, generative models, multimodal understanding, reinforcement learning, video reasoning, text-to-image generation">
+  <meta name="keywords" content="Qiang Lyu, model adaptation, visual understanding, reinforcement learning, few-shot learning, video reasoning, text-to-image generation">
 
 
 
@@ -35,7 +35,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Qiang Lyu | about">
   <meta property="og:url" content="https://fikry102.github.io/">
-  <meta property="og:description" content="Qiang Lyu is a PhD student at the University of Chinese Academy of Sciences working on generative models, multimodal understanding, and reinforcement learning.
+  <meta property="og:description" content="Qiang Lyu is a PhD candidate at the University of Chinese Academy of Sciences studying model adaptation and reinforcement learning for visual understanding and generation.
 ">
   
     <meta property="og:image" content="https://fikry102.github.io/assets/img/fikry.jpg">
@@ -45,7 +45,7 @@
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="about">
-  <meta name="twitter:description" content="Qiang Lyu is a PhD student at the University of Chinese Academy of Sciences working on generative models, multimodal understanding, and reinforcement learning.
+  <meta name="twitter:description" content="Qiang Lyu is a PhD candidate at the University of Chinese Academy of Sciences studying model adaptation and reinforcement learning for visual understanding and generation.
 ">
   
     <meta name="twitter:image" content="https://fikry102.github.io/assets/img/fikry.jpg">
@@ -102,7 +102,7 @@
         },
         "url": "https://fikry102.github.io/",
         "@type": "WebSite",
-        "description": "Qiang Lyu is a PhD student at the University of Chinese Academy of Sciences working on generative models, multimodal understanding, and reinforcement learning.
+        "description": "Qiang Lyu is a PhD candidate at the University of Chinese Academy of Sciences studying model adaptation and reinforcement learning for visual understanding and generation.
 ",
         "headline": "about",
         
@@ -139,7 +139,7 @@
 
   <link rel="shortcut icon" href="/assets/img/fikry.jpg?94190c284d14a11cd599e83b8f8d2d8a">
 
-<link rel="stylesheet" href="/assets/css/main.css?e8868f5d6609b250200d16ee182a02d6">
+<link rel="stylesheet" href="/assets/css/main.css?e0edcea4542b735ef9751ee4c7e9f551">
 <link rel="canonical" href="https://fikry102.github.io/">
 
 <!-- Dark Mode -->
@@ -264,7 +264,7 @@
   <header class="home-hero">
     <div class="home-hero__content">
       
-        <p class="home-hero__eyebrow">PhD Student · University of Chinese Academy of Sciences (UCAS)</p>
+        <p class="home-hero__eyebrow">PhD Candidate · University of Chinese Academy of Sciences (UCAS)</p>
       
 
       <h1 class="home-hero__title">
@@ -274,7 +274,7 @@
       </h1>
 
       
-        <p class="home-hero__summary">I study generative models, multimodal understanding, and reinforcement learning, with a focus on making visual generation and reasoning more reliable and effective.</p>
+        <p class="home-hero__summary">I study how vision models adapt to new categories and styles with limited supervision. I use reinforcement learning to align generated images with prompts and ground video reasoning in visual evidence.</p>
       
 
       
@@ -282,9 +282,9 @@
           
             <span>Few-Shot Learning</span>
           
-            <span>Generative Models</span>
+            <span>Image Generation</span>
           
-            <span>Multimodal Reasoning</span>
+            <span>Video Reasoning</span>
           
             <span>Reinforcement Learning</span>
           
@@ -363,8 +363,14 @@
       <section class="home-section" aria-labelledby="research-areas-title">
         <div class="home-section__heading">
           <div>
-            <p class="home-section__eyebrow">What I work on</p>
+            <p class="home-section__eyebrow">Doctoral research</p>
             <h2 id="research-areas-title">Research areas</h2>
+            
+              <p class="home-phd-topic">
+                Model Adaptation and Reinforcement Learning–Based Alignment for Visual Understanding and Generation
+                <span lang="zh-CN">面向视觉理解与生成的模型适配与强化对齐方法研究</span>
+              </p>
+            
           </div>
         </div>
 
@@ -373,13 +379,14 @@
             <article class="home-research-card">
               <div class="home-research-card__topline">
                 <span class="home-research-card__number">01</span>
-                <span class="home-research-card__label">Few-shot learning</span>
+                <span class="home-research-card__label">Adaptation · Few-shot classification</span>
               </div>
-              <h3>Learning from limited examples</h3>
-              <p>Compositional prototypes and adaptive fusion for transferring reusable component representations to novel visual classes.</p>
+              <h3>How can a model recognize a new species from a single photo?</h3>
+              <p>The model learns prototypes for shared attributes such as beak shape and wing color. It combines these prototypes with features from the photo to represent the new species.</p>
               
                 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/26082" target="_blank" rel="external nofollow noopener">
-                  Compositional Prototypical Networks <span aria-hidden="true">↗</span>
+                  Compositional Prototypical Networks
+                  <span aria-hidden="true">↗</span>
                 </a>
               
             </article>
@@ -387,13 +394,14 @@
             <article class="home-research-card">
               <div class="home-research-card__topline">
                 <span class="home-research-card__number">02</span>
-                <span class="home-research-card__label">Cross-domain composition</span>
+                <span class="home-research-card__label">Adaptation · Image composition</span>
               </div>
-              <h3>Training-based image composition</h3>
-              <p>Style-transfer regularization and collage priors for high-quality image composition across diverse visual domains.</p>
+              <h3>How can a photographed object fit into a painting and stay recognizable?</h3>
+              <p>Paired photos and paintings of the same object are rare. I use style transfer to create training pairs and a collage to show the model where the object belongs.</p>
               
                 <a href="https://github.com/fikry102/StyleCom" target="_blank" rel="external nofollow noopener">
-                  StyleCom <span aria-hidden="true">↗</span>
+                  StyleCom
+                  <span aria-hidden="true">↗</span>
                 </a>
               
             </article>
@@ -401,13 +409,14 @@
             <article class="home-research-card">
               <div class="home-research-card__topline">
                 <span class="home-research-card__number">03</span>
-                <span class="home-research-card__label">Generative-model optimization</span>
+                <span class="home-research-card__label">Alignment · Text-to-image generation</span>
               </div>
-              <h3>Reinforcement learning for image generation</h3>
-              <p>Tree-based trajectories and multi-group advantage estimation for optimizing text-to-image models with multiple rewards.</p>
+              <h3>How can a final image score guide earlier generation steps?</h3>
+              <p>I sample several outcomes from the same denoising step to estimate its expected reward. I normalize rewards separately so that both spelling and text color can guide training.</p>
               
                 <a href="https://github.com/fikry102/Multi-GRPO" target="_blank" rel="external nofollow noopener">
-                  Multi-GRPO <span aria-hidden="true">↗</span>
+                  Multi-GRPO
+                  <span aria-hidden="true">↗</span>
                 </a>
               
             </article>
@@ -415,10 +424,10 @@
             <article class="home-research-card">
               <div class="home-research-card__topline">
                 <span class="home-research-card__number">04</span>
-                <span class="home-research-card__label">Multimodal reasoning</span>
+                <span class="home-research-card__label">Alignment · Video reasoning</span>
               </div>
-              <h3>Reliable video reasoning</h3>
-              <p>Teacher-supervised consistency rewards for video reasoning under spatial and temporal degradation.</p>
+              <h3>Did the model use the video or just guess the right answer?</h3>
+              <p>I compare responses to the original video and a version with fewer frames or less detail. When both answers are correct, I also reward consistency in the reasoning behind them.</p>
               
                 <span class="home-research-card__project">Video-Aligner</span>
               
@@ -432,22 +441,358 @@
       <div class="home-copy">
 <h2 id="research-in-practice">Research in practice</h2>
 
-<p>I am a direct-entry PhD student in Computer Science at the University of Chinese Academy of Sciences. My work spans few-shot learning, reliable video reasoning, text-to-image generation, cross-domain image composition, and efficient video generation.</p>
+<p>I am a direct-entry PhD candidate in Computer Science at the University of Chinese Academy of Sciences. I expect to graduate in June 2028.</p>
 
-<p>Across research internships at Alibaba Cloud and Youku, and algorithm internships at RightBrainAI and Megvii, I have worked on problems ranging from multimodal reinforcement learning to controllable video generation. I enjoy turning open-ended research questions into reproducible experiments and practical systems. I expect to complete my PhD in June 2027.</p>
+<p>At Alibaba Cloud, I worked on cross-domain image composition and few-step video generation. At Youku, I developed reinforcement learning methods for text-to-image generation and video reasoning. I also explored speech-driven lip synchronization at RightBrainAI and generated driving videos from road layouts at Megvii.</p>
 </div>
     </section>
 
     
+      <section class="home-section home-section--publications" aria-labelledby="manuscripts-title">
+        <div class="home-section__heading">
+          <div>
+            <p class="home-section__eyebrow">Under review and in preparation</p>
+            <h2 id="manuscripts-title">Manuscripts</h2>
+          </div>
+        </div>
+        <div class="publications">
+          <ol class="bibliography">
+<li>
+<div class="row">
+  
+    <div class="col col-sm-2 abbr">
+          <abbr class="badge rounded w-100">IEEE TIP</abbr>
+        
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lyu2026stylecomtip" class="col-sm-8">
+    <!-- Title -->
+    <div class="title">StyleCom: Cross-Domain Image Composition via Paired Style-Transfer Supervision and Collage Prior</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Qiang
+            Lyu</em>, Kunze
+            Wu, Tao
+            Yang, and
+          <span class="more-authors" title="click to view 3 more authors" onclick="
+                var element = $(this);
+                element.attr('title', '');
+                var more_authors_text = element.text() == '3 more authors' ? 'Haolin Shi, Yuheng Li, Weiqiang Wang' : '3 more authors';
+                var cursorPosition = 0;
+                var textAdder = setInterval(function(){
+                  element.html(more_authors_text.substring(0, cursorPosition + 1));
+                  if (++cursorPosition == more_authors_text.length){
+                    clearInterval(textAdder);
+                  }
+              }, '10');
+            ">3 more authors</span>
+        
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>IEEE Transactions on Image Processing</em> (extended version of ACM MM 2026)
+    </div>
+    
+    
+      
+      <div class="periodical publication-status publication-status--submitted">
+        Under review
+      </div>
+    
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+    <div class="col col-sm-2 abbr">
+          <abbr class="badge rounded w-100">PR</abbr>
+        
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lyu2026multigrpo" class="col-sm-8">
+    <!-- Title -->
+    <div class="title">Multi-GRPO: Multi-Group Advantage Estimation via Step-Wise and Reward-Wise Grouping for T2I Alignment</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Qiang
+            Lyu</em>, Jiahao
+            Cui, Wenhao
+            Wang, and
+          <span class="more-authors" title="click to view 5 more authors" onclick="
+                var element = $(this);
+                element.attr('title', '');
+                var more_authors_text = element.text() == '5 more authors' ? 'Haolin Shi, Zicong Chen, Chongxiao Wang, Shibo Gao, Weiqiang Wang' : '5 more authors';
+                var cursorPosition = 0;
+                var textAdder = setInterval(function(){
+                  element.html(more_authors_text.substring(0, cursorPosition + 1));
+                  if (++cursorPosition == more_authors_text.length){
+                    clearInterval(textAdder);
+                  }
+              }, '10');
+            ">5 more authors</span>
+        
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Pattern Recognition</em>
+    </div>
+    
+    
+      
+      <div class="periodical publication-status publication-status--submitted">
+        Under review
+      </div>
+    
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+        <a href="https://arxiv.org/abs/2512.00743" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Earlier version on arXiv</a>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+        <a href="https://github.com/fikry102/Multi-GRPO" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+    <div class="col col-sm-2 abbr">
+          <abbr class="badge rounded w-100">IEEE TCSVT</abbr>
+        
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lyu2026videoaligner" class="col-sm-8">
+    <!-- Title -->
+    <div class="title">Video-Aligner: Reinforcing Video Reasoning with Consistency Rewards from Information Alignment</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Qiang
+            Lyu</em>, Yuan
+            Ma, Zicong
+            Chen, and
+          <span class="more-authors" title="click to view 5 more authors" onclick="
+                var element = $(this);
+                element.attr('title', '');
+                var more_authors_text = element.text() == '5 more authors' ? 'Jiahao Cui, Chongxiao Wang, Yuanjun Liao, Ying Zhao, Weiqiang Wang' : '5 more authors';
+                var cursorPosition = 0;
+                var textAdder = setInterval(function(){
+                  element.html(more_authors_text.substring(0, cursorPosition + 1));
+                  if (++cursorPosition == more_authors_text.length){
+                    clearInterval(textAdder);
+                  }
+              }, '10');
+            ">5 more authors</span>
+        
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Planned submission to <em>IEEE Transactions on Circuits and Systems for Video Technology</em>
+    </div>
+    
+    
+      
+      <div class="periodical publication-status">
+        In preparation
+      </div>
+    
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+</ol>
+        </div>
+      </section>
+
       <section class="home-section home-section--publications" aria-labelledby="selected-publications-title">
         <div class="home-section__heading">
           <div>
             <p class="home-section__eyebrow">Research output</p>
             <h2 id="selected-publications-title">Selected publications</h2>
           </div>
-          <a class="home-section__link" href="/publications/">
-            All publications <span aria-hidden="true">→</span>
-          </a>
+          <a class="home-section__link" href="/publications/"> All publications <span aria-hidden="true">→</span> </a>
         </div>
         <div class="publications">
   <ol class="bibliography">
@@ -474,8 +819,7 @@
       <em>Qiang
             Lyu</em>, Tao
             Yang, Kunze
-            Wu
-        , and
+            Wu, and
           <span class="more-authors" title="click to view 1 more author" onclick="
                 var element = $(this);
                 element.attr('title', '');
@@ -521,6 +865,7 @@
       
       
         <a href="https://doi.org/10.1145/3767308.3835612" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a>
+      
       
       
       
@@ -620,6 +965,7 @@
       
       
       
+      
         
           <a href="https://ojs.aaai.org/index.php/AAAI/article/view/26082" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
         
@@ -689,9 +1035,7 @@
             Shi, Fei
             Ding, Jing
             Li, <em>Qiang
-            Lyu</em>
-        
-          , and others
+            Lyu</em>, and others
         
       
       
@@ -725,6 +1069,7 @@
       
       
         <a href="https://doi.org/10.1145/3767308.3835378" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a>
+      
       
       
       
@@ -787,8 +1132,7 @@
       Yichen
             Liu, Donghao
             Zhou, Jie
-            Wang
-        , and
+            Wang, and
           <span class="more-authors" title="click to view 6 more authors" onclick="
                 var element = $(this);
                 element.attr('title', '');
@@ -830,6 +1174,7 @@
 
     <!-- Links/Buttons -->
     <div class="links">
+      
       
       
       
@@ -905,9 +1250,7 @@
             Su, Guangmo
             Yi, Bin
             Xia, <em>Qiang
-            Lyu</em>
-        
-          , and others
+            Lyu</em>, and others
         
       
       
@@ -943,6 +1286,7 @@
       
       
       
+      
         
           <a href="https://arxiv.org/abs/2605.01896" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
         
@@ -952,192 +1296,6 @@
       
       
       
-      
-      
-      
-      
-    </div>
-    
-      
-      
-
-      
-      
-
-      
-      
-
-      
-      
-      
-    
-
-    
-
-    
-
-    
-
-    
-  </div>
-</div>
-</li>
-<li>
-<div class="row">
-  
-    <div class="col col-sm-2 abbr">
-          <abbr class="badge rounded w-100">TCSVT</abbr>
-        
-      
-      
-    </div>
-  
-
-  <!-- Entry bib key -->
-  <div id="lyu2026videoaligner" class="col-sm-8">
-    <!-- Title -->
-    <div class="title">Video-Aligner: Reinforcing Video Reasoning with Consistency Rewards from Information Alignment</div>
-    <!-- Author -->
-    <div class="author">
-      
-
-      
-      
-            Qiang Lyu et al.
-      
-    </div>
-
-    <!-- Journal/Book title and date -->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="periodical">
-      <em>IEEE Transactions on Circuits and Systems for Video Technology</em>,  2026
-    </div>
-    
-    
-      
-      <div class="periodical publication-status publication-status--submitted">
-        Submitted
-      </div>
-    
-
-    <!-- Links/Buttons -->
-    <div class="links">
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-    </div>
-    
-      
-      
-
-      
-      
-
-      
-      
-
-      
-      
-      
-    
-
-    
-
-    
-
-    
-
-    
-  </div>
-</div>
-</li>
-<li>
-<div class="row">
-  
-    <div class="col col-sm-2 abbr">
-          <abbr class="badge rounded w-100">PR</abbr>
-        
-      
-      
-    </div>
-  
-
-  <!-- Entry bib key -->
-  <div id="lyu2026multigrpo" class="col-sm-8">
-    <!-- Title -->
-    <div class="title">Multi-GRPO: Multi-Group Advantage Estimation for Text-to-Image Generation with Tree-Based Trajectories and Multiple Rewards</div>
-    <!-- Author -->
-    <div class="author">
-      
-
-      
-      
-            Qiang Lyu et al.
-      
-    </div>
-
-    <!-- Journal/Book title and date -->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="periodical">
-      <em>Pattern Recognition</em>,  2026
-    </div>
-    
-    
-      
-      <div class="periodical publication-status">
-        Under review; preprint
-      </div>
-    
-
-    <!-- Links/Buttons -->
-    <div class="links">
-      
-      
-      
-      
-      
-      
-        
-          <a href="https://arxiv.org/abs/2512.00743" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-        
-      
-      
-      
-      
-      
-      
-      
-        <a href="https://github.com/fikry102/Multi-GRPO" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
       
       
       
