@@ -125,6 +125,17 @@ layout: default
     </section>
 
     {% if page.selected_papers %}
+      <section class="home-section home-section--publications" aria-labelledby="selected-publications-title">
+        <div class="home-section__heading">
+          <div>
+            <p class="home-section__eyebrow">Research output</p>
+            <h2 id="selected-publications-title">Selected publications</h2>
+          </div>
+          <a class="home-section__link" href="{{ '/publications/' | relative_url }}"> All publications <span aria-hidden="true">→</span> </a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
+
       <section class="home-section home-section--publications" aria-labelledby="manuscripts-title">
         <div class="home-section__heading">
           <div>
@@ -135,17 +146,6 @@ layout: default
         <div class="publications">
           {% bibliography --group_by none --query @unpublished %}
         </div>
-      </section>
-
-      <section class="home-section home-section--publications" aria-labelledby="selected-publications-title">
-        <div class="home-section__heading">
-          <div>
-            <p class="home-section__eyebrow">Research output</p>
-            <h2 id="selected-publications-title">Selected publications</h2>
-          </div>
-          <a class="home-section__link" href="{{ '/publications/' | relative_url }}"> All publications <span aria-hidden="true">→</span> </a>
-        </div>
-        {% include selected_papers.liquid %}
       </section>
     {% endif %}
 
