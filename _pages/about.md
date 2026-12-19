@@ -13,7 +13,7 @@ profile:
 
 hero:
   eyebrow: PhD Candidate · University of Chinese Academy of Sciences (UCAS)
-  summary: I study how vision models adapt to new categories and styles with limited supervision. I use reinforcement learning to align generated images with prompts and ground video reasoning in visual evidence.
+  summary: I study model adaptation and reinforcement learning for visual understanding and generation. My recent work focuses on fine-grained credit assignment in multi-objective text-to-image generation and consistency-based reward design for video reasoning.
   tags:
     - Few-Shot Learning
     - Image Generation
@@ -35,33 +35,31 @@ hero:
       url: mailto:luqiang20@mails.ucas.ac.cn
       icon: fa-regular fa-envelope
 
-phd_topic:
-  en: Model Adaptation and Reinforcement Learning–Based Alignment for Visual Understanding and Generation
-  zh: 面向视觉理解与生成的模型适配与强化对齐方法研究
+phd_topic: Model Adaptation and Reinforcement Learning–Based Alignment for Visual Understanding and Generation
 
 research_themes:
   - number: "01"
-    label: Adaptation · Few-shot classification
-    title: How can a model recognize a new species from a single photo?
-    description: The model learns prototypes for shared attributes such as beak shape and wing color. It combines these prototypes with features from the photo to represent the new species.
+    label: Model adaptation · Representation transfer
+    title: Compositional prototypes for few-shot classification
+    description: CPN learns attribute prototypes from base classes and combines them according to the attribute scores of each novel class. A learned weight generator fuses the resulting compositional prototype with the visual prototype from the support set.
     project: Compositional Prototypical Networks
     url: https://ojs.aaai.org/index.php/AAAI/article/view/26082
   - number: "02"
-    label: Adaptation · Image composition
-    title: How can a photographed object fit into a painting and stay recognizable?
-    description: Paired photos and paintings of the same object are rare. I use style transfer to create training pairs and a collage to show the model where the object belongs.
+    label: Model adaptation · Supervised fine-tuning
+    title: Cross-domain image composition with paired supervision
+    description: StyleCom uses content-preserving style transfer to construct instance-aligned training triplets. It fine-tunes FLUX.1-Dev with a collage prior that encodes foreground appearance and spatial layout.
     project: StyleCom
     url: https://github.com/fikry102/StyleCom
   - number: "03"
-    label: Alignment · Text-to-image generation
-    title: How can a final image score guide earlier generation steps?
-    description: I sample several outcomes from the same denoising step to estimate its expected reward. I normalize rewards separately so that both spelling and text color can guide training.
+    label: Reinforcement learning · Credit assignment
+    title: Multi-group advantage estimation for text-to-image alignment
+    description: Multi-GRPO uses tree-structured rollouts to estimate returns for individual denoising segments. It normalizes returns across trajectories separately for each reward, then takes a weighted sum of the resulting advantages.
     project: Multi-GRPO
     url: https://github.com/fikry102/Multi-GRPO
   - number: "04"
-    label: Alignment · Video reasoning
-    title: Did the model use the video or just guess the right answer?
-    description: I compare responses to the original video and a version with fewer frames or less detail. When both answers are correct, I also reward consistency in the reasoning behind them.
+    label: Reinforcement learning · Reward design
+    title: Consistency rewards for video reasoning
+    description: Video-Aligner extends GRPO with two consistency rewards. One compares answer accuracy across original and spatiotemporally degraded videos. The other measures the semantic similarity of reasoning traces in pairs of correct responses.
     project: Video-Aligner
 
 writing:

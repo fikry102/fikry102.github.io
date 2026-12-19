@@ -89,10 +89,7 @@ layout: default
             <p class="home-section__eyebrow">Doctoral research</p>
             <h2 id="research-areas-title">Research areas</h2>
             {% if page.phd_topic %}
-              <p class="home-phd-topic">
-                {{ page.phd_topic.en }}
-                <span lang="zh-CN">{{ page.phd_topic.zh }}</span>
-              </p>
+              <p class="home-phd-topic">{{ page.phd_topic }}</p>
             {% endif %}
           </div>
         </div>
