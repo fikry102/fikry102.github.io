@@ -15,6 +15,9 @@ nav_order: 2
 
 <div class="publications">
 
-{% bibliography %}
+<h2 class="bibliography">Manuscripts</h2>
+{% bibliography --group_by none --query @unpublished %}
+
+{% bibliography --query !@unpublished %}
 
 </div>

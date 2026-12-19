@@ -103,8 +103,8 @@
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
       {%- assign more_authors_hide = more_authors | append: ' more author' -%}
-      {% if more_authors > 0 %}
-        {% if entry.key == 'lyu2026divide' or entry.key == 'gao2026iseek' %}
+      {%- if more_authors > 0 -%}
+        {%- if entry.key == 'lyu2026divide' or entry.key == 'gao2026iseek' -%}
           , and others
         {% else %}
           {%- if more_authors > 1 -%}
@@ -156,6 +156,8 @@
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+    {% elsif entry.type == 'unpublished' %}
+      {% capture entrytype %}{% if entry.note == 'In preparation' %}Planned submission to {% endif %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
@@ -173,14 +175,14 @@
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
     {% if entry.additional_info %}
-      {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+      {% capture entrytype %}{{ entrytype }} {{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endcapture %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
     {% if hook_exists == 'true' %}
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entry.year %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
@@ -188,7 +190,7 @@
     {% if publication_note != '' %}
       {% assign publication_note_key = publication_note | downcase %}
       <div
-        class="periodical publication-status{% if publication_note_key contains 'accepted' %} publication-status--accepted{% elsif publication_note_key contains 'submitted' %} publication-status--submitted{% endif %}"
+        class="periodical publication-status{% if publication_note_key contains 'accepted' %} publication-status--accepted{% elsif publication_note_key == 'under review' or publication_note_key == 'submitted' %} publication-status--submitted{% endif %}"
       >
         {{ publication_note }}
       </div>
@@ -209,6 +211,9 @@
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+      {% endif %}
+      {% if entry.earlier_version %}
+        <a href="{{ entry.earlier_version }}" class="btn btn-sm z-depth-0" role="button">Earlier version on arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>

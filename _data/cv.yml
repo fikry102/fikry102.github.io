@@ -8,9 +8,9 @@
     - name: Degree
       value: Direct-entry PhD in Computer Science
     - name: Expected graduation
-      value: June 2027
+      value: June 2028
     - name: Research interests
-      value: Generative models, multimodal understanding, video reasoning, reinforcement learning
+      value: Few-shot learning, controllable image and video generation, multimodal reinforcement learning
 
 - title: Education
   type: time_table
@@ -20,9 +20,9 @@
       side_image: /assets/img/institution_logos/ucas.png
       side_image_kind: logo
       side_image_alt: University of Chinese Academy of Sciences logo
-      year: 2020 - 2027 (expected)
+      year: 2020 - 2028 (expected)
       description:
-        - Research on generative models, multimodal understanding, and reinforcement learning.
+        - Research on model adaptation and reinforcement learning for visual understanding and generation.
     - title: B.Eng. in Computer Science and Technology
       institution: Wuhan University
       side_image: /assets/img/institution_logos/whu.png
@@ -90,10 +90,10 @@
     - title: Multi-GRPO
       year: 2025 - 2026
       description:
-        - Tree-based trajectory sampling and multi-group advantage estimation for text-to-image reinforcement learning.
+        - Estimated advantages by denoising step and by reward to balance multiple objectives in text-to-image generation.
         - Constructed the OCR-Color-10 text-rendering dataset with explicit color constraints.
       linkitems:
-        - linkname: arXiv
+        - linkname: Earlier version on arXiv
           link: https://arxiv.org/abs/2512.00743
         - linkname: Code
           link: https://github.com/fikry102/Multi-GRPO

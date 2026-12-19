@@ -12,12 +12,12 @@ profile:
     <p class="profile-motto">Do what’s right.</p>
 
 hero:
-  eyebrow: PhD Student · University of Chinese Academy of Sciences (UCAS)
-  summary: I study generative models, multimodal understanding, and reinforcement learning, with a focus on making visual generation and reasoning more reliable and effective.
+  eyebrow: PhD Candidate · University of Chinese Academy of Sciences (UCAS)
+  summary: I study how vision models adapt to new categories and styles with limited supervision. I use reinforcement learning to align generated images with prompts and ground video reasoning in visual evidence.
   tags:
     - Few-Shot Learning
-    - Generative Models
-    - Multimodal Reasoning
+    - Image Generation
+    - Video Reasoning
     - Reinforcement Learning
   links:
     - label: Google Scholar
@@ -35,29 +35,33 @@ hero:
       url: mailto:luqiang20@mails.ucas.ac.cn
       icon: fa-regular fa-envelope
 
+phd_topic:
+  en: Model Adaptation and Reinforcement Learning–Based Alignment for Visual Understanding and Generation
+  zh: 面向视觉理解与生成的模型适配与强化对齐方法研究
+
 research_themes:
   - number: "01"
-    label: Few-shot learning
-    title: Learning from limited examples
-    description: Compositional prototypes and adaptive fusion for transferring reusable component representations to novel visual classes.
+    label: Adaptation · Few-shot classification
+    title: How can a model recognize a new species from a single photo?
+    description: The model learns prototypes for shared attributes such as beak shape and wing color. It combines these prototypes with features from the photo to represent the new species.
     project: Compositional Prototypical Networks
     url: https://ojs.aaai.org/index.php/AAAI/article/view/26082
   - number: "02"
-    label: Cross-domain composition
-    title: Training-based image composition
-    description: Style-transfer regularization and collage priors for high-quality image composition across diverse visual domains.
+    label: Adaptation · Image composition
+    title: How can a photographed object fit into a painting and stay recognizable?
+    description: Paired photos and paintings of the same object are rare. I use style transfer to create training pairs and a collage to show the model where the object belongs.
     project: StyleCom
     url: https://github.com/fikry102/StyleCom
   - number: "03"
-    label: Generative-model optimization
-    title: Reinforcement learning for image generation
-    description: Tree-based trajectories and multi-group advantage estimation for optimizing text-to-image models with multiple rewards.
+    label: Alignment · Text-to-image generation
+    title: How can a final image score guide earlier generation steps?
+    description: I sample several outcomes from the same denoising step to estimate its expected reward. I normalize rewards separately so that both spelling and text color can guide training.
     project: Multi-GRPO
     url: https://github.com/fikry102/Multi-GRPO
   - number: "04"
-    label: Multimodal reasoning
-    title: Reliable video reasoning
-    description: Teacher-supervised consistency rewards for video reasoning under spatial and temporal degradation.
+    label: Alignment · Video reasoning
+    title: Did the model use the video or just guess the right answer?
+    description: I compare responses to the original video and a version with fewer frames or less detail. When both answers are correct, I also reward consistency in the reasoning behind them.
     project: Video-Aligner
 
 writing:
@@ -91,6 +95,6 @@ social: false
 
 ## Research in practice
 
-I am a direct-entry PhD student in Computer Science at the University of Chinese Academy of Sciences. My work spans few-shot learning, reliable video reasoning, text-to-image generation, cross-domain image composition, and efficient video generation.
+I am a direct-entry PhD candidate in Computer Science at the University of Chinese Academy of Sciences. I expect to graduate in June 2028.
 
-Across research internships at Alibaba Cloud and Youku, and algorithm internships at RightBrainAI and Megvii, I have worked on problems ranging from multimodal reinforcement learning to controllable video generation. I enjoy turning open-ended research questions into reproducible experiments and practical systems. I expect to complete my PhD in June 2027.
+At Alibaba Cloud, I worked on cross-domain image composition and few-step video generation. At Youku, I developed reinforcement learning methods for text-to-image generation and video reasoning. I also explored speech-driven lip synchronization at RightBrainAI and generated driving videos from road layouts at Megvii.

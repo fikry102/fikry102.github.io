@@ -10,7 +10,8 @@ layout: default
 
       <h1 class="home-hero__title">
         {% if site.title == 'blank' %}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
         {% else %}
           {{ site.title }}
         {% endif %}
@@ -39,7 +40,9 @@ layout: default
             <a
               class="home-hero__action{% if forloop.first %} home-hero__action--primary{% endif %}"
               href="{{ hero_link_url }}"
-              {% if link.external %}target="_blank" rel="external nofollow noopener"{% endif %}
+              {% if link.external %}
+                target="_blank" rel="external nofollow noopener"
+              {% endif %}
             >
               {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
               <span>{{ link.label }}</span>
@@ -83,8 +86,14 @@ layout: default
       <section class="home-section" aria-labelledby="research-areas-title">
         <div class="home-section__heading">
           <div>
-            <p class="home-section__eyebrow">What I work on</p>
+            <p class="home-section__eyebrow">Doctoral research</p>
             <h2 id="research-areas-title">Research areas</h2>
+            {% if page.phd_topic %}
+              <p class="home-phd-topic">
+                {{ page.phd_topic.en }}
+                <span lang="zh-CN">{{ page.phd_topic.zh }}</span>
+              </p>
+            {% endif %}
           </div>
         </div>
 
@@ -99,7 +108,8 @@ layout: default
               <p>{{ item.description }}</p>
               {% if item.url %}
                 <a href="{{ item.url }}" target="_blank" rel="external nofollow noopener">
-                  {{ item.project }} <span aria-hidden="true">↗</span>
+                  {{ item.project }}
+                  <span aria-hidden="true">↗</span>
                 </a>
               {% else %}
                 <span class="home-research-card__project">{{ item.project }}</span>
@@ -115,15 +125,25 @@ layout: default
     </section>
 
     {% if page.selected_papers %}
+      <section class="home-section home-section--publications" aria-labelledby="manuscripts-title">
+        <div class="home-section__heading">
+          <div>
+            <p class="home-section__eyebrow">Under review and in preparation</p>
+            <h2 id="manuscripts-title">Manuscripts</h2>
+          </div>
+        </div>
+        <div class="publications">
+          {% bibliography --group_by none --query @unpublished %}
+        </div>
+      </section>
+
       <section class="home-section home-section--publications" aria-labelledby="selected-publications-title">
         <div class="home-section__heading">
           <div>
             <p class="home-section__eyebrow">Research output</p>
             <h2 id="selected-publications-title">Selected publications</h2>
           </div>
-          <a class="home-section__link" href="{{ '/publications/' | relative_url }}">
-            All publications <span aria-hidden="true">→</span>
-          </a>
+          <a class="home-section__link" href="{{ '/publications/' | relative_url }}"> All publications <span aria-hidden="true">→</span> </a>
         </div>
         {% include selected_papers.liquid %}
       </section>
