@@ -547,6 +547,16 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
+  // Lists already end with a divider. Share it with the following section.
+  .home-section.home-section--publications,
+  .home-section.home-section--writing {
+    padding-bottom: 0;
+
+    + .home-section {
+      border-top: 0;
+    }
+  }
+
   .home-section--publications {
     .publications {
       margin-top: 0;

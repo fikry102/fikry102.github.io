@@ -122,7 +122,7 @@ layout: default
     </section>
 
     {% if page.selected_papers %}
-      <section class="home-section home-section--publications pb-0" aria-labelledby="selected-publications-title">
+      <section class="home-section home-section--publications" aria-labelledby="selected-publications-title">
         <div class="home-section__heading">
           <div>
             <p class="home-section__eyebrow">Research output</p>
@@ -133,7 +133,7 @@ layout: default
         {% include selected_papers.liquid %}
       </section>
 
-      <section class="home-section home-section--publications border-top-0" aria-labelledby="manuscripts-title">
+      <section class="home-section home-section--publications" aria-labelledby="manuscripts-title">
         <div class="home-section__heading">
           <div>
             <p class="home-section__eyebrow">Under review and in preparation</p>
@@ -147,7 +147,7 @@ layout: default
     {% endif %}
 
     {% if page.writing %}
-      <section class="home-section" aria-labelledby="technical-writing-title">
+      <section class="home-section home-section--writing" aria-labelledby="technical-writing-title">
         <div class="home-section__heading">
           <div>
             <p class="home-section__eyebrow">Thinking and notes</p>
