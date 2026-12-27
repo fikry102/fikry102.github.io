@@ -1120,8 +1120,6 @@ footer.sticky-bottom {
   border-radius: 0.8rem;
 
   .visitor-stats__heading {
-    margin-bottom: 1rem;
-
     h2 {
       margin: 0;
       font-size: 1.35rem;
@@ -1132,52 +1130,6 @@ footer.sticky-bottom {
       color: var(--global-text-color-light);
       font-size: 0.85rem;
     }
-  }
-
-  .visitor-stats__panel {
-    width: 100%;
-
-    h3 {
-      margin: 0 0 0.55rem;
-      color: var(--global-text-color-light);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-  }
-
-  .visitor-stats__map {
-    display: flex;
-    width: 100%;
-    min-height: clamp(140px, 45vw, 210px);
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-
-    img,
-    iframe {
-      max-width: 100%;
-      border-radius: 0.45rem;
-    }
-  }
-
-  .visitor-stats__map-placeholder {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--global-text-color-light);
-    font-size: 0.75rem;
-
-    i {
-      color: var(--global-theme-color);
-    }
-  }
-
-  .visitor-stats__fallback {
-    margin: 0.5rem 0 0;
-    color: var(--global-text-color-light);
-    font-size: 0.75rem;
   }
 }
 
