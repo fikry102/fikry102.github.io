@@ -81,6 +81,18 @@ jobs:
           cache: "pip" # caching pip dependencies
       - name: Setup image tools 🖼️
         run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Save a fallback image for Visits by country
+        if: github.event_name != 'pull_request'
+        run: |
+          url=$(ruby -ryaml -e 'puts YAML.load_file("_data/flag_counter.yml").fetch("light")')
+          image=$(mktemp)
+          if curl -fsS --max-time 12 --max-filesize 262144 "$url" -o "$image" &&
+             [[ $(file -b --mime-type "$image") =~ ^image/(png|gif|jpeg)$ ]] &&
+             convert "$image" -strip "png:$image.png"; then
+            mv "$image.png" assets/visitor-countries.png
+          else
+            echo "::warning::Flag Counter snapshot unavailable. Continuing without it."
+          fi
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:

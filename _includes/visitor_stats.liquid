@@ -20,19 +20,40 @@
   <div class="visitor-stats__content">
     <div class="visitor-stats__panel visitor-stats__countries">
       <h3>Visits by country</h3>
-      <a href="https://s01.flagcounter.com/more/fkl26v9/" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source
-            media="(prefers-color-scheme: dark)"
-            srcset="https://s01.flagcounter.com/count2/fkl26v9/bg_1C1C1D/txt_E8E8E8/border_3D3D3D/columns_2/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"
-          >
+      {% assign snapshot = site.static_files | where: 'path', '/assets/visitor-countries.png' | first %}
+      <a id="visitor-counter" href="{{ site.data.flag_counter.details }}" target="_blank" rel="noopener noreferrer" aria-hidden="true"></a>
+      <div class="visitor-stats__fallback">
+        {% if snapshot %}
           <img
-            src="https://s01.flagcounter.com/count2/fkl26v9/bg_FFFFFF/txt_333333/border_DDDDDD/columns_2/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"
+            src="{{ snapshot.path | relative_url }}?v={{ snapshot.modified_time | date: '%s' }}"
             alt="Visitor and page-view totals grouped by country"
             loading="lazy"
+            onerror="this.parentElement.textContent = 'Country statistics are temporarily unavailable.'"
           >
-        </picture>
-      </a>
+          Flag Counter snapshot · {{ snapshot.modified_time | date: '%b %-d, %Y' }}
+        {% else %}
+          Country statistics are temporarily unavailable.
+        {% endif %}
+      </div>
+      <script>
+        (() => {
+          const link = document.getElementById('visitor-counter');
+          const dark = window.matchMedia('(prefers-color-scheme: dark)');
+          const counter = new Image();
+          counter.alt = 'Visitor and page-view totals grouped by country';
+          counter.loading = 'lazy';
+          counter.onload = () => link.removeAttribute('aria-hidden');
+          link.appendChild(counter);
+
+          // Keep the snapshot visible until the current theme's image loads successfully.
+          const loadCounter = () => {
+            link.setAttribute('aria-hidden', 'true');
+            counter.src = dark.matches ? {{ site.data.flag_counter.dark | jsonify }} : {{ site.data.flag_counter.light | jsonify }};
+          };
+          loadCounter();
+          dark.addEventListener?.('change', loadCounter);
+        })();
+      </script>
     </div>
 
     <div class="visitor-stats__panel">
@@ -68,7 +89,7 @@
               if (visitorMap.querySelector(':scope > :not(script)')) return;
               const note = document.createElement('span');
               note.className = 'visitor-stats__fallback';
-              note.textContent = 'The live map is unavailable. See visits by country above.';
+              note.textContent = 'The live map is temporarily unavailable.';
               visitorMap.appendChild(note);
 
               // A slow widget can still arrive after the timeout.

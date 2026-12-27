@@ -1158,8 +1158,21 @@ footer.sticky-bottom {
   }
 
   .visitor-stats__countries {
+    // Keep the lazy image near the viewport so it can replace the snapshot when ready.
+    a[aria-hidden="true"] {
+      position: absolute;
+      visibility: hidden;
+    }
+
+    a:not([aria-hidden]) + .visitor-stats__fallback {
+      display: none;
+    }
+
+    .visitor-stats__fallback {
+      text-align: center;
+    }
+
     a,
-    picture,
     img {
       display: block;
     }
