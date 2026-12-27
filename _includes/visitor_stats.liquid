@@ -1,131 +1,90 @@
 <section class="visitor-stats" aria-labelledby="visitor-stats-title">
   <div class="visitor-stats__heading">
-    <div>
-      <h2 id="visitor-stats-title" class="d-flex align-items-center flex-wrap">
-        Visitors
-        <img
-          class="ml-2"
-          src="https://visitor-badge.laobi.icu/badge?page_id=fikry102.fikry102.github.io&amp;left_text=views{% unless jekyll.environment == 'production' %}&amp;query_only=true{% endunless %}"
-          alt="Homepage views"
-          title="Homepage views since this badge was added"
-          height="20"
-          referrerpolicy="no-referrer"
-          onerror="this.remove()"
-        >
-      </h2>
-      <p>Flag Counter has tracked page views and geographic distribution since September 2026.</p>
-    </div>
+    {% assign views_label = 'Homepage views since December 27, 2026' %}
+    <h2 id="visitor-stats-title" class="d-flex align-items-center flex-wrap">
+      Visitors
+      <img
+        class="ml-2"
+        src="https://visitor-badge.laobi.icu/badge?page_id=fikry102.fikry102.github.io&amp;left_text=views{% unless jekyll.environment == 'production' %}&amp;query_only=true{% endunless %}"
+        alt="Homepage views"
+        title="{{ views_label }}"
+        height="20"
+        referrerpolicy="no-referrer"
+        onerror="this.remove()"
+      >
+    </h2>
+    <p>{{ views_label }}</p>
   </div>
 
-  <div class="visitor-stats__content">
-    <div class="visitor-stats__panel visitor-stats__countries">
-      <h3>Visits by country</h3>
-      {% assign snapshot = site.static_files | where: 'path', '/assets/visitor-countries.png' | first %}
-      <a id="visitor-counter" href="{{ site.data.flag_counter.details }}" target="_blank" rel="noopener noreferrer" aria-hidden="true"></a>
-      <div class="visitor-stats__fallback">
-        {% if snapshot %}
-          <img
-            src="{{ snapshot.path | relative_url }}?v={{ snapshot.modified_time | date: '%s' }}"
-            alt="Visitor and page-view totals grouped by country"
-            loading="lazy"
-            onerror="this.parentElement.textContent = 'Country statistics are temporarily unavailable.'"
-          >
-          Flag Counter snapshot · {{ snapshot.modified_time | date: '%b %-d, %Y' }}
-        {% else %}
-          Country statistics are temporarily unavailable.
-        {% endif %}
-      </div>
-      <script>
-        (() => {
-          const link = document.getElementById('visitor-counter');
-          const dark = window.matchMedia('(prefers-color-scheme: dark)');
-          const counter = new Image();
-          counter.alt = 'Visitor and page-view totals grouped by country';
-          counter.loading = 'lazy';
-          counter.onload = () => link.removeAttribute('aria-hidden');
-          link.appendChild(counter);
-
-          // Keep the snapshot visible until the current theme's image loads successfully.
-          const loadCounter = () => {
-            link.setAttribute('aria-hidden', 'true');
-            counter.src = dark.matches ? {{ site.data.flag_counter.dark | jsonify }} : {{ site.data.flag_counter.light | jsonify }};
-          };
-          loadCounter();
-          dark.addEventListener?.('change', loadCounter);
-        })();
-      </script>
+  <div class="visitor-stats__panel">
+    <h3>Live visitor map</h3>
+    <div id="visitor-map" class="visitor-stats__map" aria-label="Map showing visitor locations">
+      <span class="visitor-stats__map-placeholder" aria-hidden="true">
+        <i class="fa-solid fa-location-dot"></i>
+        Loading the live map when it comes into view
+      </span>
+      <!-- whos.amung.us inserts the map next to _wau + the widget key (f10). -->
+      <script id="_wauf10"></script>
     </div>
+    <script>
+      (() => {
+        const visitorMap = document.getElementById('visitor-map');
+        if (!visitorMap) return;
 
-    <div class="visitor-stats__panel">
-      <h3>Live visitor map</h3>
-      <div id="visitor-map" class="visitor-stats__map" aria-label="Map showing visitor locations">
-        <span class="visitor-stats__map-placeholder" aria-hidden="true">
-          <i class="fa-solid fa-location-dot"></i>
-          Loading the live map when it comes into view
-        </span>
-        <!-- whos.amung.us inserts the map next to _wau + the widget key (f10). -->
-        <script id="_wauf10"></script>
-      </div>
-      <script>
-        (() => {
-          const visitorMap = document.getElementById('visitor-map');
-          if (!visitorMap) return;
+        const loadVisitorMap = () => {
+          if (visitorMap.dataset.loaded === 'true') return;
+          visitorMap.dataset.loaded = 'true';
+          visitorMap.querySelector('.visitor-stats__map-placeholder')?.remove();
 
-          const loadVisitorMap = () => {
-            if (visitorMap.dataset.loaded === 'true') return;
-            visitorMap.dataset.loaded = 'true';
-            visitorMap.querySelector('.visitor-stats__map-placeholder')?.remove();
+          const mapWidth = Math.min(420, Math.max(220, Math.floor(visitorMap.clientWidth || window.innerWidth - 64)));
+          const mapHeight = Math.round(mapWidth / 2);
+          window._wau_opt = { target: '_blank', fd: true };
+          window._wau = window._wau || [];
+          window._wau.push(['map', 'k3r8m1p7q2', 'f10', String(mapWidth), String(mapHeight), 'heatmode', 'default-pink']);
 
-            const mapWidth = Math.min(420, Math.max(220, Math.floor(visitorMap.clientWidth || window.innerWidth - 64)));
-            const mapHeight = Math.round(mapWidth / 2);
-            window._wau_opt = { target: '_blank', fd: true };
-            window._wau = window._wau || [];
-            window._wau.push(['map', 'k3r8m1p7q2', 'f10', String(mapWidth), String(mapHeight), 'heatmode', 'default-pink']);
+          const mapScript = document.createElement('script');
+          mapScript.async = true;
+          mapScript.src = 'https://waust.at/m.js';
+          const showFallback = () => {
+            if (visitorMap.querySelector(':scope > :not(script)')) return;
+            const note = document.createElement('span');
+            note.className = 'visitor-stats__fallback';
+            note.textContent = 'The live map is temporarily unavailable.';
+            visitorMap.appendChild(note);
 
-            const mapScript = document.createElement('script');
-            mapScript.async = true;
-            mapScript.src = 'https://waust.at/m.js';
-            const showFallback = () => {
-              if (visitorMap.querySelector(':scope > :not(script)')) return;
-              const note = document.createElement('span');
-              note.className = 'visitor-stats__fallback';
-              note.textContent = 'The live map is temporarily unavailable.';
-              visitorMap.appendChild(note);
-
-              // A slow widget can still arrive after the timeout.
-              const observer = new MutationObserver(() => {
-                if (!note.isConnected || visitorMap.querySelector(':scope > :not(script):not(.visitor-stats__fallback)')) {
-                  observer.disconnect();
-                  note.remove();
-                }
-              });
-              observer.observe(visitorMap, { childList: true });
-            };
-            const timeout = setTimeout(showFallback, 12000);
-            mapScript.onerror = () => {
-              clearTimeout(timeout);
-              showFallback();
-            };
-            visitorMap.appendChild(mapScript);
+            // A slow widget can still arrive after the timeout.
+            const observer = new MutationObserver(() => {
+              if (!note.isConnected || visitorMap.querySelector(':scope > :not(script):not(.visitor-stats__fallback)')) {
+                observer.disconnect();
+                note.remove();
+              }
+            });
+            observer.observe(visitorMap, { childList: true });
           };
+          const timeout = setTimeout(showFallback, 12000);
+          mapScript.onerror = () => {
+            clearTimeout(timeout);
+            showFallback();
+          };
+          visitorMap.appendChild(mapScript);
+        };
 
-          if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(
-              (entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) {
-                  observer.disconnect();
-                  loadVisitorMap();
-                }
-              },
-              { rootMargin: '320px 0px' }
-            );
-            observer.observe(visitorMap);
-          } else {
-            loadVisitorMap();
-          }
-        })();
-      </script>
-      <noscript><p class="visitor-stats__fallback">Enable JavaScript to view the live visitor map.</p></noscript>
-    </div>
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                loadVisitorMap();
+              }
+            },
+            { rootMargin: '320px 0px' }
+          );
+          observer.observe(visitorMap);
+        } else {
+          loadVisitorMap();
+        }
+      })();
+    </script>
+    <noscript><p class="visitor-stats__fallback">Enable JavaScript to view the live visitor map.</p></noscript>
   </div>
 </section>

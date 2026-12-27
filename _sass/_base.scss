@@ -1120,10 +1120,6 @@ footer.sticky-bottom {
   border-radius: 0.8rem;
 
   .visitor-stats__heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     margin-bottom: 1rem;
 
     h2 {
@@ -1138,12 +1134,6 @@ footer.sticky-bottom {
     }
   }
 
-  .visitor-stats__content {
-    display: flex;
-    gap: 1.5rem;
-    flex-direction: column;
-  }
-
   .visitor-stats__panel {
     width: 100%;
 
@@ -1154,35 +1144,6 @@ footer.sticky-bottom {
       font-weight: 600;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-    }
-  }
-
-  .visitor-stats__countries {
-    // Keep the lazy image near the viewport so it can replace the snapshot when ready.
-    a[aria-hidden="true"] {
-      position: absolute;
-      visibility: hidden;
-    }
-
-    a:not([aria-hidden]) + .visitor-stats__fallback {
-      display: none;
-    }
-
-    .visitor-stats__fallback {
-      text-align: center;
-    }
-
-    a,
-    img {
-      display: block;
-    }
-
-    img {
-      margin-right: auto;
-      margin-left: auto;
-      max-width: 100%;
-      height: auto;
-      border-radius: 0.2rem;
     }
   }
 
@@ -1225,17 +1186,8 @@ footer.sticky-bottom {
     margin-top: 2rem;
     padding: 1rem 0.85rem;
 
-    .visitor-stats__heading {
-      align-items: flex-start;
-      flex-direction: column;
-
-      h2 {
-        font-size: 1.25rem;
-      }
-    }
-
-    .visitor-stats__content {
-      gap: 1.2rem;
+    .visitor-stats__heading h2 {
+      font-size: 1.25rem;
     }
   }
 }
