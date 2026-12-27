@@ -139,7 +139,7 @@
 
   <link rel="shortcut icon" href="/assets/img/fikry.jpg?94190c284d14a11cd599e83b8f8d2d8a">
 
-<link rel="stylesheet" href="/assets/css/main.css?002eb8a4714722a3d6dec811a1eaf8f5">
+<link rel="stylesheet" href="/assets/css/main.css?6a9e17aa755d35abe9b918f8c25ddb2b">
 <link rel="canonical" href="https://fikry102.github.io/">
 
 <!-- Dark Mode -->
@@ -1395,118 +1395,84 @@
 
     <section class="visitor-stats" aria-labelledby="visitor-stats-title">
   <div class="visitor-stats__heading">
-    <div>
-      <h2 id="visitor-stats-title" class="d-flex align-items-center flex-wrap">
-        Visitors
-        <img class="ml-2" src="https://visitor-badge.laobi.icu/badge?page_id=fikry102.fikry102.github.io&amp;left_text=views" alt="Homepage views" title="Homepage views since this badge was added" height="20" referrerpolicy="no-referrer" onerror="this.remove()">
-      </h2>
-      <p>Flag Counter has tracked page views and geographic distribution since September 2026.</p>
-    </div>
+    
+    <h2 id="visitor-stats-title" class="d-flex align-items-center flex-wrap">
+      Visitors
+      <img class="ml-2" src="https://visitor-badge.laobi.icu/badge?page_id=fikry102.fikry102.github.io&amp;left_text=views" alt="Homepage views" title="Homepage views since December 27, 2026" height="20" referrerpolicy="no-referrer" onerror="this.remove()">
+    </h2>
+    <p>Homepage views since December 27, 2026</p>
   </div>
 
-  <div class="visitor-stats__content">
-    <div class="visitor-stats__panel visitor-stats__countries">
-      <h3>Visits by country</h3>
-      
-      <a id="visitor-counter" href="https://s01.flagcounter.com/more/fkl26v9/" target="_blank" rel="noopener noreferrer" aria-hidden="true"></a>
-      <div class="visitor-stats__fallback">
-        
-          <img src="/assets/visitor-countries.png?v=1798377131" alt="Visitor and page-view totals grouped by country" loading="lazy" onerror="this.parentElement.textContent = 'Country statistics are temporarily unavailable.'">
-          Flag Counter snapshot · Dec 27, 2026
-        
-      </div>
-      <script>
-        (() => {
-          const link = document.getElementById('visitor-counter');
-          const dark = window.matchMedia('(prefers-color-scheme: dark)');
-          const counter = new Image();
-          counter.alt = 'Visitor and page-view totals grouped by country';
-          counter.loading = 'lazy';
-          counter.onload = () => link.removeAttribute('aria-hidden');
-          link.appendChild(counter);
-
-          // Keep the snapshot visible until the current theme's image loads successfully.
-          const loadCounter = () => {
-            link.setAttribute('aria-hidden', 'true');
-            counter.src = dark.matches ? "https://s01.flagcounter.com/count2/fkl26v9/bg_1C1C1D/txt_E8E8E8/border_3D3D3D/columns_2/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" : "https://s01.flagcounter.com/count2/fkl26v9/bg_FFFFFF/txt_333333/border_DDDDDD/columns_2/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/";
-          };
-          loadCounter();
-          dark.addEventListener?.('change', loadCounter);
-        })();
-      </script>
+  <div class="visitor-stats__panel">
+    <h3>Live visitor map</h3>
+    <div id="visitor-map" class="visitor-stats__map" aria-label="Map showing visitor locations">
+      <span class="visitor-stats__map-placeholder" aria-hidden="true">
+        <i class="fa-solid fa-location-dot"></i>
+        Loading the live map when it comes into view
+      </span>
+      <!-- whos.amung.us inserts the map next to _wau + the widget key (f10). -->
+      <script id="_wauf10"></script>
     </div>
+    <script>
+      (() => {
+        const visitorMap = document.getElementById('visitor-map');
+        if (!visitorMap) return;
 
-    <div class="visitor-stats__panel">
-      <h3>Live visitor map</h3>
-      <div id="visitor-map" class="visitor-stats__map" aria-label="Map showing visitor locations">
-        <span class="visitor-stats__map-placeholder" aria-hidden="true">
-          <i class="fa-solid fa-location-dot"></i>
-          Loading the live map when it comes into view
-        </span>
-        <!-- whos.amung.us inserts the map next to _wau + the widget key (f10). -->
-        <script id="_wauf10"></script>
-      </div>
-      <script>
-        (() => {
-          const visitorMap = document.getElementById('visitor-map');
-          if (!visitorMap) return;
+        const loadVisitorMap = () => {
+          if (visitorMap.dataset.loaded === 'true') return;
+          visitorMap.dataset.loaded = 'true';
+          visitorMap.querySelector('.visitor-stats__map-placeholder')?.remove();
 
-          const loadVisitorMap = () => {
-            if (visitorMap.dataset.loaded === 'true') return;
-            visitorMap.dataset.loaded = 'true';
-            visitorMap.querySelector('.visitor-stats__map-placeholder')?.remove();
+          const mapWidth = Math.min(420, Math.max(220, Math.floor(visitorMap.clientWidth || window.innerWidth - 64)));
+          const mapHeight = Math.round(mapWidth / 2);
+          window._wau_opt = { target: '_blank', fd: true };
+          window._wau = window._wau || [];
+          window._wau.push(['map', 'k3r8m1p7q2', 'f10', String(mapWidth), String(mapHeight), 'heatmode', 'default-pink']);
 
-            const mapWidth = Math.min(420, Math.max(220, Math.floor(visitorMap.clientWidth || window.innerWidth - 64)));
-            const mapHeight = Math.round(mapWidth / 2);
-            window._wau_opt = { target: '_blank', fd: true };
-            window._wau = window._wau || [];
-            window._wau.push(['map', 'k3r8m1p7q2', 'f10', String(mapWidth), String(mapHeight), 'heatmode', 'default-pink']);
+          const mapScript = document.createElement('script');
+          mapScript.async = true;
+          mapScript.src = 'https://waust.at/m.js';
+          const showFallback = () => {
+            if (visitorMap.querySelector(':scope > :not(script)')) return;
+            const note = document.createElement('span');
+            note.className = 'visitor-stats__fallback';
+            note.textContent = 'The live map is temporarily unavailable.';
+            visitorMap.appendChild(note);
 
-            const mapScript = document.createElement('script');
-            mapScript.async = true;
-            mapScript.src = 'https://waust.at/m.js';
-            const showFallback = () => {
-              if (visitorMap.querySelector(':scope > :not(script)')) return;
-              const note = document.createElement('span');
-              note.className = 'visitor-stats__fallback';
-              note.textContent = 'The live map is temporarily unavailable.';
-              visitorMap.appendChild(note);
-
-              // A slow widget can still arrive after the timeout.
-              const observer = new MutationObserver(() => {
-                if (!note.isConnected || visitorMap.querySelector(':scope > :not(script):not(.visitor-stats__fallback)')) {
-                  observer.disconnect();
-                  note.remove();
-                }
-              });
-              observer.observe(visitorMap, { childList: true });
-            };
-            const timeout = setTimeout(showFallback, 12000);
-            mapScript.onerror = () => {
-              clearTimeout(timeout);
-              showFallback();
-            };
-            visitorMap.appendChild(mapScript);
+            // A slow widget can still arrive after the timeout.
+            const observer = new MutationObserver(() => {
+              if (!note.isConnected || visitorMap.querySelector(':scope > :not(script):not(.visitor-stats__fallback)')) {
+                observer.disconnect();
+                note.remove();
+              }
+            });
+            observer.observe(visitorMap, { childList: true });
           };
+          const timeout = setTimeout(showFallback, 12000);
+          mapScript.onerror = () => {
+            clearTimeout(timeout);
+            showFallback();
+          };
+          visitorMap.appendChild(mapScript);
+        };
 
-          if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(
-              (entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) {
-                  observer.disconnect();
-                  loadVisitorMap();
-                }
-              },
-              { rootMargin: '320px 0px' }
-            );
-            observer.observe(visitorMap);
-          } else {
-            loadVisitorMap();
-          }
-        })();
-      </script>
-      <noscript><p class="visitor-stats__fallback">Enable JavaScript to view the live visitor map.</p></noscript>
-    </div>
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                loadVisitorMap();
+              }
+            },
+            { rootMargin: '320px 0px' }
+          );
+          observer.observe(visitorMap);
+        } else {
+          loadVisitorMap();
+        }
+      })();
+    </script>
+    <noscript><p class="visitor-stats__fallback">Enable JavaScript to view the live visitor map.</p></noscript>
   </div>
 </section>
 
