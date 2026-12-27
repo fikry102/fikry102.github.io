@@ -1,8 +1,19 @@
 <section class="visitor-stats" aria-labelledby="visitor-stats-title">
   <div class="visitor-stats__heading">
     <div>
-      <h2 id="visitor-stats-title">Visitors</h2>
-      <p>Page views and geographic distribution since September 2026</p>
+      <h2 id="visitor-stats-title" class="d-flex align-items-center flex-wrap">
+        Visitors
+        <img
+          class="ml-2"
+          src="https://visitor-badge.laobi.icu/badge?page_id=fikry102.fikry102.github.io&amp;left_text=views{% unless jekyll.environment == 'production' %}&amp;query_only=true{% endunless %}"
+          alt="Homepage views"
+          title="Homepage views since this badge was added"
+          height="20"
+          referrerpolicy="no-referrer"
+          onerror="this.remove()"
+        >
+      </h2>
+      <p>Flag Counter has tracked page views and geographic distribution since September 2026.</p>
     </div>
   </div>
 
@@ -31,6 +42,8 @@
           <i class="fa-solid fa-location-dot"></i>
           Loading the live map when it comes into view
         </span>
+        <!-- whos.amung.us inserts the map next to _wau + the widget key (f10). -->
+        <script id="_wauf10"></script>
       </div>
       <script>
         (() => {
@@ -51,6 +64,27 @@
             const mapScript = document.createElement('script');
             mapScript.async = true;
             mapScript.src = 'https://waust.at/m.js';
+            const showFallback = () => {
+              if (visitorMap.querySelector(':scope > :not(script)')) return;
+              const note = document.createElement('span');
+              note.className = 'visitor-stats__fallback';
+              note.textContent = 'The live map is unavailable. See visits by country above.';
+              visitorMap.appendChild(note);
+
+              // A slow widget can still arrive after the timeout.
+              const observer = new MutationObserver(() => {
+                if (!note.isConnected || visitorMap.querySelector(':scope > :not(script):not(.visitor-stats__fallback)')) {
+                  observer.disconnect();
+                  note.remove();
+                }
+              });
+              observer.observe(visitorMap, { childList: true });
+            };
+            const timeout = setTimeout(showFallback, 12000);
+            mapScript.onerror = () => {
+              clearTimeout(timeout);
+              showFallback();
+            };
             visitorMap.appendChild(mapScript);
           };
 
