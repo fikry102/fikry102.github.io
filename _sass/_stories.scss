@@ -88,7 +88,6 @@ html[data-theme="dark"] .story-page {
   letter-spacing: -0.03em;
 }
 
-.story-alt,
 .story-intro {
   margin: 0.7rem 0 0;
   color: var(--story-muted);
@@ -96,19 +95,29 @@ html[data-theme="dark"] .story-page {
   line-height: 1.7;
 }
 
-.story-alt[lang="en"],
 .story-intro[lang="en"] {
   font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
   font-style: italic;
 }
 
-.story-alt[lang="zh-Hans"],
 .story-intro[lang="zh-Hans"] {
   font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
 }
 
-.story-switch-row {
-  margin-top: 1.35rem;
+.story-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.story-top .story-back {
+  margin: 0 auto 0 0;
+}
+
+.story-top .story-switch-row {
+  margin: 0;
 }
 
 .story-switch {
@@ -123,13 +132,15 @@ html[data-theme="dark"] .story-page {
 
 .story-switch button {
   margin: 0;
-  padding: 0.42rem 0.9rem;
+  min-width: 4.75rem;
+  padding: 0.42rem 0.85rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--story-muted);
   font-family: inherit;
   font-size: 0.8rem;
+  text-align: center;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.3;
@@ -188,7 +199,6 @@ html[data-theme="dark"] .story-page {
 
 .story-card__num,
 .story-card__title,
-.story-card__alt,
 .story-card__summary,
 .story-card__cta {
   display: block;
@@ -216,22 +226,6 @@ html[data-theme="dark"] .story-page {
 .story-card__body[lang="en"] .story-card__title,
 .story-card__body[lang="en"] .story-card__summary {
   font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
-}
-
-.story-card__alt {
-  margin-top: 0.3rem;
-  color: var(--story-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.story-card__body[lang="en"] .story-card__alt {
-  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
-}
-
-.story-card__body[lang="zh-Hans"] .story-card__alt {
-  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
-  font-style: italic;
 }
 
 .story-card__summary {
@@ -318,15 +312,6 @@ html[data-theme="dark"] .story-page {
   letter-spacing: -0.015em;
 }
 
-.story-prose h2::before {
-  content: "";
-  display: block;
-  width: 1.7rem;
-  height: 1px;
-  margin-bottom: 0.7rem;
-  background: var(--story-gold);
-}
-
 .story-prose blockquote {
   margin: 1.25em 0 1.25em 0.15rem;
   padding: 0.1em 0 0.1em 1rem;
@@ -391,11 +376,6 @@ html[data-theme="dark"] .story-page {
   border-top: 1px solid var(--global-divider-color);
 }
 
-.story-end .story-switch-row {
-  margin-top: 0;
-  margin-bottom: 1.15rem;
-}
-
 .story-end .story-back {
   margin-bottom: 0;
 }
@@ -453,9 +433,7 @@ html[data-theme="dark"] .story-page {
   color: var(--story-gold);
 }
 
-.story-page .story-alt,
 .story-page .story-intro,
-.story-page .story-card__alt,
 .story-page .story-back,
 .story-page .story-switch button {
   color: var(--story-muted);

@@ -65,7 +65,7 @@ kicker_en: An old legend
   <p>King Solomon was one of the great kings of ancient Israel, and his people called him the wisest of them all. The captain of his guard was Benaiah, a man as shrewd as he was brave. Nothing the king asked of him seemed beyond his reach. He stood high in Solomon’s favor, and the ministers took care to keep on his good side.</p>
   <p>Benaiah had once been modest and careful. Over time, he grew a little too pleased with himself.</p>
 
-  <h2>The king’s riddle</h2>
+  <h2>1. The king’s riddle</h2>
   <p>One day Solomon heard Benaiah say to the guards under his command:</p>
   <blockquote><p>No task the king has ever given me has been too much for me.</p></blockquote>
   <p>That morning, as it happened, Solomon had quarreled with his wife and was still seething. What Benaiah said did not help.</p>
@@ -79,14 +79,14 @@ kicker_en: An old legend
   <blockquote><p>I want a ring that saddens the joyful and gladdens the sorrowful. You have half a year. Fail, and never come back.</p></blockquote>
   <p>Benaiah was struck dumb. He had never so much as heard of such a ring. Where was he to look?</p>
 
-  <h2>The long search</h2>
+  <h2>2. The long search</h2>
   <p>Two months passed. Benaiah walked every market in Jerusalem and called on every goldsmith and every silversmith. No one had heard of a magic ring like that.</p>
   <p>He went on to the inns, great and small, and questioned the merchants who had come from far away. Still nothing. Another two months passed in this way.</p>
   <p>He took to waiting each day by the sea, asking the sailors off the trading ships whether they had ever seen a ring that saddens the joyful and gladdens the sorrowful. They all shook their heads.</p>
   <p>When a single day of the six months remained, Benaiah’s money was gone, and he was no nearer than when he had set out. The charge was beyond him. All that remained was a beggar’s life.</p>
   <p>He thought of the old days, when fortune had run his way and servants had crowded at his heel, and grief rose in him until he wept aloud.</p>
 
-  <h2>The smith’s gift</h2>
+  <h2>3. The smith’s gift</h2>
   <p>An old smith, working at the roadside, heard him crying and asked, with some concern:</p>
   <blockquote><p>Young man, what has made you so sad?</p></blockquote>
   <p>Benaiah told him what the king had demanded, and everything that had come of it.</p>
@@ -95,7 +95,7 @@ kicker_en: An old legend
   <p>Benaiah looked, and his heart grew bright. Little by little the despair and the sadness left him. Peace took their place, and with it a quiet joy.</p>
   <p>“Yes,” he said to himself. “This is the very treasure I was sent to find.”</p>
 
-  <h2>The sentence on the ring</h2>
+  <h2>4. The sentence on the ring</h2>
   <p>The next day Benaiah came to the palace.</p>
   <p>Solomon was drinking and making merry with his favorite courtiers, and he was in rare good humor. Sending Benaiah after the ring had been a moment’s impulse. He and the queen had long since made peace, his anger had cooled, and he was already a little sorry. To see his captain return pleased him all the more.</p>
   <p>Benaiah bowed low and offered the ring up in both hands.</p>
@@ -106,7 +106,7 @@ kicker_en: An old legend
   <p>Its magic came from a single sentence the old smith had cut into the metal.</p>
   <p class="story-inscription">This, too, shall pass.</p>
 
-  <h2>The lesson</h2>
+  <h2>5. The lesson</h2>
   <p>For someone struggling through hardship, these words bring hope, and comfort.</p>
   <p>For someone lost in happiness, they keep the mind clear, so you do not get carried away.</p>
   <p class="story-close"><strong>Whether sorrow or joy, it will pass.</strong></p>

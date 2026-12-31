@@ -12,7 +12,7 @@ profile:
     <p class="profile-motto">Do what’s right.</p>
 
 hero:
-  eyebrow: PhD Candidate · University of Chinese Academy of Sciences (UCAS)
+  eyebrow: PhD Candidate · University of Chinese Academy of Sciences
   summary: I study model adaptation and reinforcement learning for visual understanding and generation. My recent work focuses on fine-grained credit assignment in multi-objective text-to-image generation and consistency-based reward design for video reasoning.
   tags:
     - Few-Shot Learning

@@ -15,25 +15,24 @@ layout: default
 
   <div class="story-frame">
     <header class="story-header">
-      <a class="story-back" href="{{ '/stories/' | relative_url }}">
-        <span data-lang-pane="zh">← 故事</span>
-        <span data-lang-pane="en">← Stories</span>
-      </a>
+      <div class="story-top">
+        <a class="story-back" href="{{ '/stories/' | relative_url }}">
+          <span data-lang-pane="zh">← 故事</span>
+          <span data-lang-pane="en">← Stories</span>
+        </a>
+        <div class="story-switch-row">{% include story_lang_switch.liquid %}</div>
+      </div>
       {% if page.kicker_zh or page.kicker_en %}
         <p class="story-kicker" data-lang-pane="zh" lang="zh-Hans">{{ page.kicker_zh }}</p>
         <p class="story-kicker" data-lang-pane="en" lang="en">{{ page.kicker_en }}</p>
       {% endif %}
       <h1 class="story-title" data-lang-pane="zh" lang="zh-Hans">{{ page.title_zh }}</h1>
       <h1 class="story-title" data-lang-pane="en" lang="en">{{ page.title_en }}</h1>
-      <p class="story-alt" data-lang-pane="zh" lang="en">{{ page.title_en }}</p>
-      <p class="story-alt" data-lang-pane="en" lang="zh-Hans">{{ page.title_zh }}</p>
-      <div class="story-switch-row">{% include story_lang_switch.liquid %}</div>
     </header>
 
     {{ content }}
 
     <footer class="story-end">
-      <div class="story-switch-row">{% include story_lang_switch.liquid %}</div>
       <a class="story-back" href="{{ '/stories/' | relative_url }}">
         <span data-lang-pane="zh">← 故事</span>
         <span data-lang-pane="en">← Stories</span>
