@@ -1,0 +1,474 @@
+/*******************************************************************************
+ * Reading layout for the stories section.
+ ******************************************************************************/
+
+.story-page {
+  --story-gold: #8c5a16;
+  --story-ink: #241e18;
+  --story-muted: #5e564c;
+  --story-rule: rgba(140, 90, 22, 0.55);
+  color: var(--story-ink);
+}
+
+html[data-theme="dark"] .story-page {
+  --story-gold: #e2bc74;
+  --story-ink: #ebe4d8;
+  --story-muted: #b7ad9f;
+  --story-rule: rgba(226, 188, 116, 0.55);
+}
+
+.story-page ::selection {
+  background: color-mix(in srgb, var(--story-gold) 32%, transparent);
+}
+
+.story-frame {
+  width: min(36.5rem, 100%);
+  margin-inline: auto;
+  padding: 0.35rem 0 4.5rem;
+}
+
+.story-page [data-lang-pane] {
+  display: none;
+}
+
+.story-page[data-lang="zh"] [data-lang-pane="zh"],
+.story-page[data-lang="en"] [data-lang-pane="en"] {
+  display: block;
+}
+
+.story-page[data-lang="zh"] .story-back [data-lang-pane="zh"],
+.story-page[data-lang="en"] .story-back [data-lang-pane="en"] {
+  display: inline;
+}
+
+.story-header {
+  margin-bottom: 0.25rem;
+}
+
+.story-kicker {
+  margin: 0 0 0.55rem;
+  color: var(--story-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+
+.story-kicker[lang="zh-Hans"] {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.story-kicker[lang="en"] {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.story-title {
+  margin: 0;
+  color: var(--story-ink);
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.story-title[lang="zh-Hans"] {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
+  letter-spacing: 0.03em;
+}
+
+.story-title[lang="en"] {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.story-alt,
+.story-intro {
+  margin: 0.7rem 0 0;
+  color: var(--story-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.story-alt[lang="en"],
+.story-intro[lang="en"] {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-style: italic;
+}
+
+.story-alt[lang="zh-Hans"],
+.story-intro[lang="zh-Hans"] {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
+}
+
+.story-switch-row {
+  margin-top: 1.35rem;
+}
+
+.story-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--story-ink) 4%, var(--global-bg-color));
+}
+
+.story-switch button {
+  margin: 0;
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--story-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.story-switch button:hover {
+  color: var(--story-ink);
+}
+
+.story-switch button:focus-visible {
+  outline: 2px solid var(--story-gold);
+  outline-offset: 2px;
+}
+
+.story-page[data-lang="zh"] .story-switch [data-set-lang="zh"],
+.story-page[data-lang="en"] .story-switch [data-set-lang="en"] {
+  background: var(--global-bg-color);
+  color: var(--story-ink);
+  box-shadow: 0 0 0 1px var(--story-rule);
+}
+
+.story-back {
+  display: inline-block;
+  margin: 0 0 1.15rem;
+  color: var(--story-muted);
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.story-back:hover {
+  color: var(--story-gold);
+  text-decoration: none;
+}
+
+.story-card {
+  display: block;
+  margin-top: 1.85rem;
+  padding: 1.35rem 1.2rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--story-gold) 8%, transparent), transparent 46%),
+    var(--global-card-bg-color);
+  color: var(--story-ink);
+  text-decoration: none;
+}
+
+.story-card:hover {
+  border-color: color-mix(in srgb, var(--story-gold) 48%, var(--global-divider-color));
+  color: var(--story-ink);
+  text-decoration: none;
+}
+
+.story-card__num,
+.story-card__title,
+.story-card__alt,
+.story-card__summary,
+.story-card__cta {
+  display: block;
+}
+
+.story-card__num {
+  color: var(--story-gold);
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.story-card__title {
+  margin-top: 0.75rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.story-card__body[lang="zh-Hans"] .story-card__title,
+.story-card__body[lang="zh-Hans"] .story-card__summary {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
+}
+
+.story-card__body[lang="en"] .story-card__title,
+.story-card__body[lang="en"] .story-card__summary {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+}
+
+.story-card__alt {
+  margin-top: 0.3rem;
+  color: var(--story-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.story-card__body[lang="en"] .story-card__alt {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+}
+
+.story-card__body[lang="zh-Hans"] .story-card__alt {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-style: italic;
+}
+
+.story-card__summary {
+  margin-top: 0.95rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.story-card__cta {
+  margin-top: 1.15rem;
+  color: var(--story-gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.story-card__cta::after {
+  content: " →";
+}
+
+.story-prose {
+  margin-top: 2rem;
+  color: var(--story-ink);
+  text-wrap: pretty;
+}
+
+.story-prose[lang="zh-Hans"] {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", "PMingLiU", serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+.story-prose[lang="en"] {
+  font-family: Literata, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.145rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.story-prose p {
+  margin: 0 0 1.05em;
+}
+
+.story-prose[lang="zh-Hans"] p {
+  margin-bottom: 0.72em;
+  text-indent: 2em;
+}
+
+.story-prose[lang="zh-Hans"] > p:first-of-type,
+.story-prose .story-inscription,
+.story-prose .story-close,
+.story-prose blockquote p {
+  text-indent: 0;
+}
+
+.story-prose > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.16em 0 0;
+  color: var(--story-gold);
+  font-weight: 600;
+  font-size: 3.05em;
+  line-height: 0.84;
+}
+
+.story-prose h2 {
+  margin: 2.55rem 0 1rem;
+  padding: 0;
+  color: var(--story-ink);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.story-prose[lang="zh-Hans"] h2 {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PMingLiU", serif;
+  letter-spacing: 0.06em;
+}
+
+.story-prose[lang="en"] h2 {
+  font-family: Literata, "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.story-prose h2::before {
+  content: "";
+  display: block;
+  width: 1.7rem;
+  height: 1px;
+  margin-bottom: 0.7rem;
+  background: var(--story-gold);
+}
+
+.story-prose blockquote {
+  margin: 1.25em 0 1.25em 0.15rem;
+  padding: 0.1em 0 0.1em 1rem;
+  border: 0;
+  border-left: 1px solid var(--story-rule);
+  background: transparent;
+  color: var(--story-ink);
+  font-size: 1.02em;
+}
+
+.story-prose[lang="en"] blockquote {
+  font-style: italic;
+}
+
+.story-prose blockquote p {
+  margin: 0;
+}
+
+.story-inscription {
+  margin: 2.15rem 0 1.9rem;
+  padding: 0.15rem 0;
+  color: var(--story-gold);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.story-prose[lang="en"] .story-inscription {
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.story-inscription::before,
+.story-inscription::after {
+  content: "";
+  display: block;
+  width: 2.1rem;
+  height: 1px;
+  margin: 0 auto 0.85rem;
+  background: var(--story-rule);
+}
+
+.story-inscription::after {
+  margin: 0.85rem auto 0;
+}
+
+.story-close {
+  margin-top: 1.35rem;
+  font-size: 1.08em;
+  text-align: center;
+}
+
+.story-close strong {
+  font-weight: 600;
+}
+
+.story-end {
+  margin-top: 2.75rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.story-end .story-switch-row {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+.story-end .story-back {
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .story-prose[lang="zh-Hans"],
+  .story-prose[lang="en"] {
+    font-size: 1.0625rem;
+  }
+
+  .story-title {
+    font-size: 1.85rem;
+  }
+
+  .story-card {
+    padding: 1.2rem 1.05rem 1.1rem;
+  }
+
+  .story-switch button {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.76rem;
+  }
+
+  .story-prose > p:first-of-type::first-letter {
+    font-size: 2.55em;
+    margin-right: 0.1em;
+  }
+}
+
+@media (min-width: 576px) {
+  .story-card {
+    padding: 1.8rem 1.7rem 1.55rem;
+  }
+}
+
+// Element selectors in the base theme set color on p, span, h1, and strong.
+// These class rules sit later in the cascade so the reading colors win.
+.story-page .story-title,
+.story-page .story-card,
+.story-page .story-card__title,
+.story-page .story-card__summary,
+.story-page .story-prose,
+.story-page .story-prose p,
+.story-page .story-prose h2,
+.story-page .story-prose blockquote,
+.story-page .story-close,
+.story-page .story-close strong {
+  color: var(--story-ink);
+}
+
+.story-page .story-kicker,
+.story-page .story-card__num,
+.story-page .story-card__cta,
+.story-page .story-prose .story-inscription {
+  color: var(--story-gold);
+}
+
+.story-page .story-alt,
+.story-page .story-intro,
+.story-page .story-card__alt,
+.story-page .story-back,
+.story-page .story-switch button {
+  color: var(--story-muted);
+}
+
+.story-page .story-back:hover,
+.story-page .story-card:hover .story-card__cta,
+.story-page .story-switch button:hover,
+.story-page[data-lang="zh"] .story-switch [data-set-lang="zh"],
+.story-page[data-lang="en"] .story-switch [data-set-lang="en"] {
+  color: var(--story-ink);
+}
+
+.story-page .story-prose > p:first-of-type::first-letter {
+  color: var(--story-gold);
+}

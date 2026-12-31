@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% include story_fonts.liquid %}
+
+<div
+  class="story-page"
+  data-story-root
+  data-lang="zh"
+  data-title-zh="{{ page.title_zh | escape }}"
+  data-title-en="{{ page.title_en | escape }}"
+  data-site-title="{{ site.title | escape }}"
+>
+  {% include story_lang_boot.liquid %}
+
+  <div class="story-frame">
+    <header class="story-header">
+      <h1 class="story-title" data-lang-pane="zh" lang="zh-Hans">{{ page.title_zh }}</h1>
+      <h1 class="story-title" data-lang-pane="en" lang="en">{{ page.title_en }}</h1>
+      {% if page.intro_zh or page.intro_en %}
+        <p class="story-intro" data-lang-pane="zh" lang="zh-Hans">{{ page.intro_zh }}</p>
+        <p class="story-intro" data-lang-pane="en" lang="en">{{ page.intro_en }}</p>
+      {% endif %}
+      <div class="story-switch-row">{% include story_lang_switch.liquid %}</div>
+    </header>
+
+    {% for piece in page.pieces %}
+      <a class="story-card" href="{{ piece.url | relative_url }}">
+        {% if piece.number %}
+          <span class="story-card__num">{{ piece.number }}</span>
+        {% endif %}
+        <span class="story-card__body" data-lang-pane="zh" lang="zh-Hans">
+          <span class="story-card__title">{{ piece.title_zh }}</span>
+          <span class="story-card__alt">{{ piece.title_en }}</span>
+          <span class="story-card__summary">{{ piece.summary_zh }}</span>
+          <span class="story-card__cta">阅读</span>
+        </span>
+        <span class="story-card__body" data-lang-pane="en" lang="en">
+          <span class="story-card__title">{{ piece.title_en }}</span>
+          <span class="story-card__alt">{{ piece.title_zh }}</span>
+          <span class="story-card__summary">{{ piece.summary_en }}</span>
+          <span class="story-card__cta">Read</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="{{ '/assets/js/story-lang.js' | relative_url | bust_file_cache }}"></script>

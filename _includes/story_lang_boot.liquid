@@ -1,0 +1,19 @@
+<script>
+  (function () {
+    var root = document.currentScript && document.currentScript.parentElement;
+    if (!root) return;
+    var lang = "zh";
+    try {
+      var saved = localStorage.getItem("fikry-story-lang");
+      if (saved === "en" || saved === "zh") lang = saved;
+    } catch (e) {}
+    try {
+      var query = new URLSearchParams(window.location.search).get("lang");
+      if (query === "en" || query === "zh") lang = query;
+    } catch (e) {}
+    root.setAttribute("data-lang", lang);
+    var title = root.getAttribute(lang === "en" ? "data-title-en" : "data-title-zh");
+    var site = root.getAttribute("data-site-title") || "";
+    if (title) document.title = site ? title + " | " + site : title;
+  })();
+</script>
